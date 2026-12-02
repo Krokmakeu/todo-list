@@ -35,3 +35,13 @@ footer {
     color: #666;
     font-size: 0.9em;
 }
+.message { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
+.message ul { margin: 0; padding-left: 20px; }
+.message.erreur { background: #fdecea; color: #7a1c14; border: 1px solid #f5c2bd; }
+.message.succes { background: #e7f6ec; color: #145a2c; border: 1px solid #b7e1c4; }
+
+form input[type="text"],
+form input[type="password"] { width: 100%; max-width: 360px; padding: 8px; }
+form button { padding: 8px 16px; cursor: pointer; }
+nav .utilisateur { color: #cfd8ee; }
+nav a:hover { text-decoration: underline; }
