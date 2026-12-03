@@ -54,19 +54,6 @@ function chercher_liste(PDO $pdo, int $liste_id, int $utilisateur_id): array|fal
 
     return $requete->fetch();
 }
-
-function lister_taches(PDO $pdo, int $liste_id): array
-{
-    $requete = $pdo->prepare(
-        'SELECT id, titre, description, priorite, statut, echeance
-         FROM tache
-         WHERE liste_id = :liste_id
-         ORDER BY date_creation, id'
-    );
-    $requete->execute([':liste_id' => $liste_id]);
-
-    return $requete->fetchAll();
-}
 function ajouter_liste(PDO $pdo, string $nom, int $utilisateur_id): int
 {
     $requete = $pdo->prepare(
@@ -125,4 +112,16 @@ function ajouter_tache(
     ]);
 
     return (int) $pdo->lastInsertId();
+}
+function lister_taches(PDO $pdo, int $liste_id): array
+{
+    $requete = $pdo->prepare(
+        'SELECT id, titre, description, priorite, statut, echeance, date_creation
+         FROM tache
+         WHERE liste_id = :liste_id
+         ORDER BY date_creation, id'
+    );
+    $requete->execute([':liste_id' => $liste_id]);
+
+    return $requete->fetchAll();
 }

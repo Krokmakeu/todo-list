@@ -13,6 +13,12 @@ const PRIORITES = [
     'haute'   => 'Haute',
 ];
 
+const TRIS = [
+    'creation' => 'Date de création',
+    'titre'    => 'Titre',
+    'echeance' => 'Échéance',
+];
+
 function e(string $texte): string
 {
     return htmlspecialchars($texte, ENT_QUOTES, 'UTF-8');
@@ -98,4 +104,62 @@ function date_valide(string $date): bool
     $objet = DateTimeImmutable::createFromFormat('Y-m-d', $date);
 
     return $objet !== false && $objet->format('Y-m-d') === $date;
+}
+function lire_get(string $nom): string
+{
+    $valeur = $_GET[$nom] ?? '';
+
+    return is_string($valeur) ? $valeur : '';
+}
+
+function filtrer_et_trier_taches(
+    array $taches,
+    string $statut,
+    string $priorite,
+    string $mot,
+    string $tri
+): array {
+    $mot_minuscule = mb_strtolower($mot);
+
+    $filtrees = array_filter(
+        $taches,
+        function (array $tache) use ($statut, $priorite, $mot_minuscule): bool {
+            if ($statut !== '' && $tache['statut'] !== $statut) {
+                return false;
+            }
+            if ($priorite !== '' && $tache['priorite'] !== $priorite) {
+                return false;
+            }
+            if ($mot_minuscule !== ''
+                && !str_contains(mb_strtolower($tache['titre']), $mot_minuscule)) {
+                return false;
+            }
+
+            return true;
+        }
+    );
+
+    $comparer = match ($tri) {
+        'titre'    => fn (array $a, array $b): int
+                          => mb_strtolower($a['titre']) <=> mb_strtolower($b['titre']),
+        'echeance' => function (array $a, array $b): int {
+            if ($a['echeance'] === $b['echeance']) {
+                return 0;
+            }
+            if ($a['echeance'] === null) {
+                return 1;
+            }
+            if ($b['echeance'] === null) {
+                return -1;
+            }
+
+            return $a['echeance'] <=> $b['echeance'];
+        },
+        default    => fn (array $a, array $b): int
+                          => [$a['date_creation'], $a['id']] <=> [$b['date_creation'], $b['id']],
+    };
+
+    usort($filtrees, $comparer);
+
+    return $filtrees;
 }
