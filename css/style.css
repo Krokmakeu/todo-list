@@ -88,3 +88,13 @@ form textarea { min-height: 90px; }
 }
 .filtres label { display: flex; flex-direction: column; font-size: 0.9em; }
 .filtres select, .filtres input[type="search"] { width: auto; max-width: none; padding: 6px; }
+.cartes { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; }
+.carte {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 14px 20px;
+    min-width: 130px;
+    text-align: center;
+}
+.carte .chiffre { display: block; font-size: 2em; font-weight: bold; color: #1f3864; }

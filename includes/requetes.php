@@ -125,3 +125,49 @@ function lister_taches(PDO $pdo, int $liste_id): array
 
     return $requete->fetchAll();
 }
+function compter_listes(PDO $pdo, int $utilisateur_id): int
+{
+    $requete = $pdo->prepare(
+        'SELECT COUNT(*) FROM liste WHERE utilisateur_id = :utilisateur_id'
+    );
+    $requete->execute([':utilisateur_id' => $utilisateur_id]);
+
+    return (int) $requete->fetchColumn();
+}
+
+function compter_taches_par_statut(PDO $pdo, int $utilisateur_id): array
+{
+    $requete = $pdo->prepare(
+        'SELECT t.statut, COUNT(*) AS nb
+         FROM tache t
+         INNER JOIN liste l ON l.id = t.liste_id
+         WHERE l.utilisateur_id = :utilisateur_id
+         GROUP BY t.statut'
+    );
+    $requete->execute([':utilisateur_id' => $utilisateur_id]);
+
+    $comptes = array_fill_keys(array_keys(STATUTS), 0);
+    foreach ($requete->fetchAll() as $ligne) {
+        $comptes[$ligne['statut']] = (int) $ligne['nb'];
+    }
+
+    return $comptes;
+}
+
+function lister_prochaines_taches(PDO $pdo, int $utilisateur_id): array
+{
+    $requete = $pdo->prepare(
+        "SELECT t.id, t.titre, t.priorite, t.statut, t.echeance,
+                t.liste_id, l.nom AS liste_nom
+         FROM tache t
+         INNER JOIN liste l ON l.id = t.liste_id
+         WHERE l.utilisateur_id = :utilisateur_id
+           AND t.statut <> 'terminee'
+           AND t.echeance IS NOT NULL
+         ORDER BY t.echeance ASC, t.id ASC
+         LIMIT 5"
+    );
+    $requete->execute([':utilisateur_id' => $utilisateur_id]);
+
+    return $requete->fetchAll();
+}
