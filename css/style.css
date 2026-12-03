@@ -45,3 +45,10 @@ form input[type="password"] { width: 100%; max-width: 360px; padding: 8px; }
 form button { padding: 8px 16px; cursor: pointer; }
 nav .utilisateur { color: #cfd8ee; }
 nav a:hover { text-decoration: underline; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+progress { width: 120px; vertical-align: middle; }
+.statut-terminee .titre { text-decoration: line-through; color: #777; }
+.priorite-haute { color: #b3261e; font-weight: bold; }
+.priorite-basse { color: #666; }

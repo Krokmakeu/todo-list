@@ -18,6 +18,7 @@ $connecte = utilisateur_connecte();
         <ul>
             <li><a href="index.php">Accueil</a></li>
             <?php if ($connecte !== null): ?>
+                <li><a href="listes.php">Mes listes</a></li>
                 <li class="utilisateur">Connecté : <?= e($connecte['identifiant']) ?></li>
                 <li><a href="deconnexion.php">Déconnexion</a></li>
             <?php else: ?>
