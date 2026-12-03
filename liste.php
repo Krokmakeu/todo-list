@@ -32,6 +32,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <h1><?= e($liste['nom']) ?></h1>
 <p><a href="listes.php">← Retour à mes listes</a></p>
+<p><a href="creer-tache.php?liste_id=<?= (int) $liste_id ?>" class="bouton">Nouvelle tâche</a></p>
 
 <?php if (count($taches) === 0): ?>
     <p>Cette liste ne contient aucune tâche.</p>

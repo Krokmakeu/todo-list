@@ -21,6 +21,8 @@ require __DIR__ . '/includes/header.php';
 ?>
 <h1>Mes listes</h1>
 
+<p><a href="creer-liste.php" class="bouton">Nouvelle liste</a></p>   <!-- ← brique 1 -->
+
 <?php if (count($listes) === 0): ?>
     <p>Vous n'avez encore aucune liste.</p>
 <?php else: ?>
@@ -30,6 +32,7 @@ require __DIR__ . '/includes/header.php';
                 <th>Liste</th>
                 <th>Tâches</th>
                 <th>Avancement</th>
+                <th>Actions</th>                                      <!-- ← AJOUT n°1 -->
             </tr>
         </thead>
         <tbody>
@@ -42,6 +45,14 @@ require __DIR__ . '/includes/header.php';
                     <td>
                         <progress max="100" value="<?= $liste['pourcentage'] ?>"></progress>
                         <?= $liste['pourcentage'] ?> %
+                    </td>
+                    <td>                                              <!-- ← AJOUT n°2 : toute la cellule -->
+                        <a href="renommer-liste.php?id=<?= (int) $liste['id'] ?>">Renommer</a>
+                        <form method="post" action="supprimer-liste.php" class="en-ligne"
+                              onsubmit="return confirm('Supprimer cette liste et toutes ses tâches ?');">
+                            <input type="hidden" name="liste_id" value="<?= (int) $liste['id'] ?>">
+                            <button type="submit" class="danger">Supprimer</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>

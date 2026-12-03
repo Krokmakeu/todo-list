@@ -83,3 +83,19 @@ function formater_date(string $date): string
 {
     return (new DateTimeImmutable($date))->format('d/m/Y');
 }
+function lire_id(int $source, string $nom): int|false
+{
+    $valeur = filter_input($source, $nom, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+    return is_int($valeur) ? $valeur : false;
+}
+function lire_post_id(string $nom): int|false
+{
+    return lire_id(INPUT_POST, $nom);
+}
+function date_valide(string $date): bool
+{
+    $objet = DateTimeImmutable::createFromFormat('Y-m-d', $date);
+
+    return $objet !== false && $objet->format('Y-m-d') === $date;
+}

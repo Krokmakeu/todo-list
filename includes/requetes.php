@@ -67,3 +67,62 @@ function lister_taches(PDO $pdo, int $liste_id): array
 
     return $requete->fetchAll();
 }
+function ajouter_liste(PDO $pdo, string $nom, int $utilisateur_id): int
+{
+    $requete = $pdo->prepare(
+        'INSERT INTO liste (nom, utilisateur_id) VALUES (:nom, :utilisateur_id)'
+    );
+    $requete->execute([
+        ':nom'            => $nom,
+        ':utilisateur_id' => $utilisateur_id,
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
+function renommer_liste(PDO $pdo, int $liste_id, string $nom, int $utilisateur_id): void
+{
+    $requete = $pdo->prepare(
+        'UPDATE liste SET nom = :nom
+         WHERE id = :id AND utilisateur_id = :utilisateur_id'
+    );
+    $requete->execute([
+        ':nom'            => $nom,
+        ':id'             => $liste_id,
+        ':utilisateur_id' => $utilisateur_id,
+    ]);
+}
+
+function supprimer_liste(PDO $pdo, int $liste_id, int $utilisateur_id): void
+{
+    $requete = $pdo->prepare(
+        'DELETE FROM liste WHERE id = :id AND utilisateur_id = :utilisateur_id'
+    );
+    $requete->execute([
+        ':id'             => $liste_id,
+        ':utilisateur_id' => $utilisateur_id,
+    ]);
+}
+function ajouter_tache(
+    PDO $pdo,
+    int $liste_id,
+    string $titre,
+    ?string $description,
+    string $priorite,
+    string $statut,
+    ?string $echeance
+): int {
+    $requete = $pdo->prepare(
+        'INSERT INTO tache (liste_id, titre, description, priorite, statut, echeance)
+         VALUES (:liste_id, :titre, :description, :priorite, :statut, :echeance)'
+    );
+    $requete->execute([
+        ':liste_id'    => $liste_id,
+        ':titre'       => $titre,
+        ':description' => $description,
+        ':priorite'    => $priorite,
+        ':statut'      => $statut,
+        ':echeance'    => $echeance,
+    ]);
+
+    return (int) $pdo->lastInsertId();
+}
